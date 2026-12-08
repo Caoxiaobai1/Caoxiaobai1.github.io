@@ -1,200 +1,340 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="keywords" content="Hexo Theme Redefine">
-    <meta name="description" content="Hexo Theme Redefine">
-    <meta name="author" content="曹小白">
+
+  <!DOCTYPE html>
+  <html lang="en"  
     
-    <title>
-        
-        DON&#39;T SAY &#34;LAZY&#34;
-    </title>
+      data-theme-mode="auto"
     
+  >
+  <head>
+  
+  <meta charset="utf-8">
+  
+
+  
+
+  
+
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_4k4bc36ef96';window.REIMU_CONFIG.clipboard_tips = {"success":{"en":"Copy successfully (*^▽^*)","zh-CN":"复制成功 (*^▽^*)","zh-TW":"複製成功 (*^▽^*)","ja":"コピー成功 (*^▽^*)","pt-BR":"Copiado com sucesso (*^▽^*)"},"fail":{"en":"Copy failed (ﾟ⊿ﾟ)ﾂ","zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ","zh-TW":"複製失敗 (ﾟ⊿ﾟ)ﾂ","ja":"コピー失敗 (ﾟ⊿ﾟ)ﾂ","pt-BR":"Falha ao copiar (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = 'All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'http://example.com';</script>
+  
+  <title>
+    
+    DON&#39;T SAY LAZY
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media&#x3D;&#39;all&#39;">
+  
+  
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_4k4bc36ef96.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  
+  
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+  
+  
+    <meta property="og:type" content="website">
+<meta property="og:title" content="DON&#39;T SAY LAZY">
+<meta property="og:url" content="http://example.com/index.html">
+<meta property="og:site_name" content="DON&#39;T SAY LAZY">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://example.com/images/banner.webp">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/images/banner.webp">
+  
+  
+    <link rel="alternate" href="/atom.xml" title="DON'T SAY LAZY" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/images/favicon.ico">
+  
+  
 <link rel="stylesheet" href="/css/style.css">
 
-    <link rel="shortcut icon" href="/images/logo.svg">
+  <link rel="preload" as="style" onload="this.onload&#x3D;null;this.rel&#x3D;&#39;stylesheet&#39;" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL&#x2F;toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx&#x2F;1oA&#x2F;0l8ysE" crossorigin="anonymous">
+  
+  
+  
+  
     
-<link rel="stylesheet" href="/css/fontawesome.min.css">
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
 
+  
+  
     
-<link rel="stylesheet" href="/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
 
-    
-<link rel="stylesheet" href="/css/regular.min.css">
-
-    
-<link rel="stylesheet" href="/css/v5-font-face.min.css">
-
-    
-<link rel="stylesheet" href="/css/duotone.min.css">
-
-    
-<link rel="stylesheet" href="/css/brands.min.css">
-
-    
-<link rel="stylesheet" href="/css/solid.min.css">
-
-    
-<link rel="stylesheet" href="/css/brands.min.css">
-
-    
-<link rel="stylesheet" href="/css/css2.css">
-
-    <link rel="stylesheet" href="//evan.beee.top/css/waline.css"/>
-    <script src="//evan.beee.top/js/waline.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script id="hexo-configurations">
-    let REDEFINE = window.REDEFINE || {};
-    REDEFINE.hexo_config = {"hostname":"example.com","root":"/","language":"en","path":"search.json"};
-    REDEFINE.theme_config = {"toc":{"enable":true,"number":false,"expand_all":true,"init_open":true},"style":{"primary_color":"#005080","avatar":"/images/avatar.svg","favicon":"/images/logo.svg","article_img_align":"center","left_side_width":"240px","content_max_width":"960px","nav_color":{"left":"#f78736","right":"#367df7","transparency":35},"hover":{"shadow":true,"scale":false},"first_screen":{"enable":true,"background_image":{"light":"/images/wallhaven-bg-light.webp","dark":"/images/wallhaven-bg-dark.webp"},"title_color":{"light":"#fff","dark":"#323739"},"description":""},"scroll":{"progress_bar":{"enable":true},"percent":{"enable":false}}},"local_search":{"enable":true,"preload":true},"code_copy":{"enable":true},"pjax":{"enable":true},"lazyload":{"enable":true},"version":"0.3.3"};
-    REDEFINE.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
-  </script>
+  
+  
+  
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+  <body>
+    
+    
+  <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+        
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+        
+      </div>
+      
+      
+        
+      
+      <div class="loading-word">Loading...</div>
+    </div>
+  </div>
+  </div>
+  <script>
+    var time = null;
+    var startLoading = () => {
+      time = Date.now();
+      document.getElementById('loader').classList.remove("loading");
+    }
+    var endLoading = () => {
+      if (!time) {
+        document.body.style.overflow = 'auto';
+        document.getElementById('loader').classList.add("loading");
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          document.body.style.overflow = 'auto';
+          document.getElementById('loader').classList.add("loading");
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    document.getElementById('loader').addEventListener('click', endLoading);
+  </script>
 
-<body>
-<div class="progress-bar-container">
-    
-        <span class="scroll-progress-bar"></span>
-    
+<div id="copy-tooltip" style="pointer-events: none; opacity: 0; transition: all 0.2s ease; position: fixed;top: 50%;left: 50%;z-index: 999;transform: translate(-50%, -50%);color: white;background: rgba(0, 0, 0, 0.5);padding: 10px 15px;border-radius: 10px;">
+</div>
+<div id="heatmap-tooltip"></div>
 
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav">
     
-        <span class="pjax-progress-bar"></span>
-        <span class="pjax-progress-icon">
-            <i class="fas fa-circle-notch fa-spin"></i>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+             
+              &#xe62b;
+             
+          </div>
+          <a class="main-nav-link" href="/">Home</a>
         </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+             
+              &#xe62b;
+             
+          </div>
+          <a class="main-nav-link" href="/archives">Archives</a>
+        </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+             
+              &#xe62b;
+             
+          </div>
+          <a class="main-nav-link" href="/about">About</a>
+        </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+             
+              &#xe62b;
+             
+          </div>
+          <a class="main-nav-link" href="/friend">Friend</a>
+        </span>
+      
     
+    <a id="main-nav-toggle" class="nav-icon"></a>
+  </nav>
+  <nav id="sub-nav">
+    
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed" target="_blank"></a>
+    
+    
+    
+  </nav>
+  
 </div>
-
-
-<main class="page-container">
-
+<header id="header">
+  
     
-        <div class="first-screen-container flex-center fade-in-down-animation">
-    <div class="content flex-center">
-        <div class="description">
+      <picture>
+        
+      </picture>
+      
+        <img  fetchpriority="high" src="/images/banner.webp" alt="">
+      
+    
+  
+  <div id="header-outer">
+    <div id="header-title">
+      
+        
+        
+          <a href="/" id="logo">
+            <h1 data-aos="slide-up">DON&#39;T SAY LAZY</h1>
+          </a>
+        
+      
+      
+        
+        <h2 id="subtitle-wrap" data-aos="slide-down">
           
-        </div>
-        
-            <div class="s-icon-list">
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-                    
-                
-            </div>
-        
+        </h2>
+      
     </div>
-</div>
-
-    
-
-    <div class="page-main-content">
-
-        <div class="page-main-content-top">
-            <header class="header-wrapper">
-    
-    <div class="header-content has-first-screen">
-        <div class="left">
-            
-            <a class="logo-title" href="/">
-                DON&#39;T SAY &#34;LAZY&#34;
-            </a>
-        </div>
-
-        <div class="right">
-            <div class="pc">
-                <ul class="menu-list">
-                    
-                        <li class="menu-item">
-                            <a class="active"
-                               href="/"
-                            >
-                                HOME
-                            </a>
-                        </li>
-                    
-                        <li class="menu-item">
-                            <a class=""
-                               href="/archives"
-                            >
-                                ARCHIVES
-                            </a>
-                        </li>
-                    
-                    
-                        <li class="menu-item search search-popup-trigger">
-                            <i class="fas fa-search"></i>
-                        </li>
-                    
-                </ul>
-            </div>
-            <div class="mobile">
-                
-                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
-                
-                <div class="icon-item menu-bar">
-                    <div class="menu-bar-middle"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="header-drawer">
-        <ul class="drawer-menu-list">
-            
-                <li class="drawer-menu-item flex-center">
-                    <a class="active"
-                       href="/">HOME</a>
-                </li>
-            
-                <li class="drawer-menu-item flex-center">
-                    <a class=""
-                       href="/archives">ARCHIVES</a>
-                </li>
-            
-        </ul>
-    </div>
-
-    <div class="window-mask"></div>
-
+  </div>
 </header>
 
-
+        <div id="content"  class="sidebar-right" >
+          <aside id="sidebar">
+  
+  <div class="sidebar-wrapper-container ">
+  
+    
+    
+  
+ 
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+      
+        <div class="sidebar-author">
+  <img data-src="/avatar/avatar.webp" data-sizes="auto" alt="John Doe" class="lazyload">
+  <div class="sidebar-author-name">John Doe</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>Post</div>
+    <div class="sidebar-state-number">39</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>Category</div>
+    <div class="sidebar-state-number">3</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>Tag</div>
+    <div class="sidebar-state-number">15</div>
+  </div>
+</div>
+<div class="sidebar-social">
+  
+</div>
+<div class="sidebar-menu">
+  
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
         </div>
+        <div class="sidebar-menu-link">Home</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
+        </div>
+        <div class="sidebar-menu-link">Archives</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
+        </div>
+        <div class="sidebar-menu-link">About</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
+        </div>
+        <div class="sidebar-menu-link">Friend</div>
+      </div>
+    
+  
+</div>
 
-        <div class="page-main-content-middle">
+      
+      
+    </div>
+  </div>
+  
+  <div class="sidebar-widget">
+  
+  </div>
+  
+  </div>
+  
+</aside>
 
-            <div class="main-content">
-
-                
-                    <div class="home-content-container fade-in-down-animation">
-    <ul class="home-article-list">
+          <section id="main">
+  
+  
+    
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-left" data-aos="fade-up">
+    
+      <a class="post-link" href="/2022/11/28/Flink%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/" aria-label="Flink基础入门"></a>
+    
+    
+      <div class="post-sticky">Top</div>
+    
+    <div class="post-cover-left">
+      
         
-            <li class="home-article-item">
-
-                
-                    <i class="fas fa-thumbtack top-icon"></i>
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2022/11/28/Flink%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/">
-                        Flink基础入门
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="Flink基础入门" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2022-11-28</span>
+        
+        <span><span class="icon-pencil"></span>14.5k words</span>
+        <span><span class="icon-clock"></span>64 mins</span>
+      </div>
+      <h2 class="post-title">Flink基础入门</h2>
+      <article class="post-article">
+        
+          
 ​			Apache Flink是一个框架和分布式处理引擎，用于对无界和有界数据流进行有状态计算。Flink设计为在所有常见的集群环境中运行，以内存速度和任何规模执行计算。
 
 
@@ -204,608 +344,626 @@
 
 
 
-​		本次课程基于2021年05月28日发布的Flink ...
-                    
-                </div>
+​		本次课程基于2021年05月28日发布的Flink 1.13.1版本讲解，此版本重要功能：让流处理应用的使用和普通应用一样简单和自然。https://developer.aliyun.com/article/780123
 
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Mon Nov 28 2022 20:30:20 GMT+0800">2022-11-28</span></span>
+
+
+
+
+
+
+前言部分：知识回顾及课程目标[前言1]-课程前言：大数据分析引擎
+
+整个大数据课程，分为四大阶段
+
+1234567891011#1）、HADOOP 离线阶段：	基础课
         
-            <span class="home-article-category"><i class="fas fa-folder"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/categories/%E5%A4%A7%E6%95%B0%E6%8D%AE/">大数据</a>&nbsp;
-                        </li>
-                    
-                    
-                </ul>
-            </span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/flink/">flink</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
+      </article>
     </div>
-
-    <a href="/2022/11/28/Flink%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
+  </div>
 </div>
-
-            </li>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-right" data-aos="fade-up">
+    
+      <a class="post-link" href="/2022/11/28/Markdown%E5%AD%A6%E4%B9%A0/" aria-label="markdown学习"></a>
+    
+    
+      <div class="post-sticky">Top</div>
+    
+    <div class="post-cover-right">
+      
         
-            <li class="home-article-item">
-
-                
-                    <i class="fas fa-thumbtack top-icon"></i>
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2022/11/28/Markdown%E5%AD%A6%E4%B9%A0/">
-                        markdown学习
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        Markdown笔记1.斜体和粗体
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="markdown学习" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2022-11-28</span>
+        
+        <span><span class="icon-pencil"></span>640 words</span>
+        <span><span class="icon-clock"></span>2 mins</span>
+      </div>
+      <h2 class="post-title">markdown学习</h2>
+      <article class="post-article">
+        
+          Markdown笔记1.斜体和粗体
 *斜体*或_斜体_    斜体 . **粗体**   		粗体 
 ***加粗斜体***   加粗斜体 . ~~删除线~~   	删除线
 
 2.分级标题
 一级标题	# 一级标题
 二级标题    ##二级标题
-三级标题...
-                    
-                </div>
+三级标题     ###三级标题 
+四级标题    ####四级标题  
+五级标题    #####五级标题
+六级标题     ######六级标题
 
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Mon Nov 28 2022 20:30:20 GMT+0800">2022-11-28</span></span>
+3.超链接Markdown 支持两种形式的链接语法： 行内式和参考式两种形式，行内式一般使用较多。 
+3.1. 行内式[]里写链接文字，()里写链接地址, ()中的”“中可以为链接指定title属性，tit
         
-            <span class="home-article-category"><i class="fas fa-folder"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/categories/markdown/">markdown</a>&nbsp;
-                        </li>
-                    
-                    
-                </ul>
-            </span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/markdown/">markdown</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
+      </article>
     </div>
-
-    <a href="/2022/11/28/Markdown%E5%AD%A6%E4%B9%A0/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
+  </div>
 </div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E5%9B%9B/">
-                        言语四
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        **第十章　**逻辑填空之词义辨析逻辑填空虽然存在方法与技巧，但更重要的是深刻掌握高频成语与常考实词。可通过高频成语700词的学习来夯实基础，基础打牢，正确率才能稳步提高。
-10.1　常考实词举例例题1（2023福建事业单位）
-随便进入哪个村庄街区，...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Sep 03 2025 00:28:25 GMT+0800">2025-09-03</span></span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/%E8%A8%80%E8%AF%AD/">言语</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E5%9B%9B/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E4%B8%89/">
-                        言语三
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        第七章　片段阅读之语句填入✎宏观把握：
-填入语句应符合全文行文逻辑（例如对比、转折等），衔接句要前后衔接得当，总结概括句要概括全面。
-✎填入语句在文段中所起作用：
-【填入语句在中间】前对策（若后文为论证）、提出问题（若尾句为对策）、承上启下；
-【填入...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Sep 03 2025 00:23:05 GMT+0800">2025-09-03</span></span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/%E8%A8%80%E8%AF%AD/">言语</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E4%B8%89/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E4%BA%8C/">
-                        言语二
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        第四章　中心理解题目之选项分析4.1　两出处＋六有误4.1.1　两出处
-背景、例子、分析论证中提炼的选项出处有误，一般不选；
-但是和因此之前、不是而是的不是部分、被指代部分提炼的选项出处有误，一般不选。
-4.1.2　六有误
-片面：原文并列谈论两方面，...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Sep 03 2025 00:22:56 GMT+0800">2025-09-03</span></span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/%E8%A8%80%E8%AF%AD/">言语</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2025/09/03/%E8%A8%80%E8%AF%AD%E4%BA%8C/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/09/01/%E8%A8%80%E8%AF%AD/">
-                        言语
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        第一章　片段阅读整体概述1.1　题型分类片段阅读一般有中心理解题、标题拟定题、下文推断题、语句填入题、语句排序题、细节判断题六种。
-六种题型的常见问法：
-中心理解题：“这段文字意在说明：”、“这段文字意在强调：”、“这段文字主要介绍了：”“下列对文意...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Mon Sep 01 2025 20:58:26 GMT+0800">2025-09-01</span></span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fas fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/%E8%A8%80%E8%AF%AD/">言语</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2025/09/01/%E8%A8%80%E8%AF%AD/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/06/18/%E8%A1%8C%E6%A5%B7%E5%AD%97%E5%B8%96%E4%B8%80/">
-                        行楷字帖一
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        
-
-
-
-
-
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Jun 18 2025 23:07:18 GMT+0800">2025-06-18</span></span>
-        
-        
-    </div>
-
-    <a href="/2025/06/18/%E8%A1%8C%E6%A5%B7%E5%AD%97%E5%B8%96%E4%B8%80/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2025/06/16/%E6%B5%8B%E8%AF%95%E5%9B%BE%E7%89%87/">
-                        测试图片
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Mon Jun 16 2025 18:39:26 GMT+0800">2025-06-16</span></span>
-        
-        
-    </div>
-
-    <a href="/2025/06/16/%E6%B5%8B%E8%AF%95%E5%9B%BE%E7%89%87/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2023/07/13/%E6%8E%A8%E7%90%86%E5%88%A4%E6%96%AD/">
-                        推理判断
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        第一章　逻辑论证之归因论证1.1　归因论证整体概述归因介绍：指人们对他人或自己行为的原因的推论过程。具体的说，就是观察者对他人的行为过程或自己的行为过程所进行的因果解释和推论。
-题目形式：一般由对比实验和原因分析（对策建议）或不同平常或过往的既成事实...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Thu Jul 13 2023 22:47:08 GMT+0800">2023-07-13</span></span>
-        
-        
-    </div>
-
-    <a href="/2023/07/13/%E6%8E%A8%E7%90%86%E5%88%A4%E6%96%AD/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2022/11/28/hello-world/">
-                        Hello World
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, yo...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Mon Nov 28 2022 15:56:03 GMT+0800">2022-11-28</span></span>
-        
-        
-    </div>
-
-    <a href="/2022/11/28/hello-world/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-    </ul>
-
-    <div class="home-paginator">
-        <div class="paginator">
+      
     
-
+      <div class="post-wrapper">
+  <div class="post-wrap-left" data-aos="fade-up">
     
-</div>
-
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/00_README_%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BA%B2%E4%B8%8E4%E8%87%B36%E5%91%A8SOP/" aria-label="日语 JLPT N5 自学总纲与 4–6 周执行 SOP"></a>
+    
+    
+    <div class="post-cover-left">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="日语 JLPT N5 自学总纲与 4–6 周执行 SOP" class="lazyload">
+        
+      
     </div>
-</div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>2.2k words</span>
+        <span><span class="icon-clock"></span>7 mins</span>
+      </div>
+      <h2 class="post-title">日语 JLPT N5 自学总纲与 4–6 周执行 SOP</h2>
+      <article class="post-article">
+        
+          日语 JLPT N5 自学总纲与 4–6 周执行 SOP
+配套教材：《新版中日交流标准日本语》初级上册（第三版 · 入门 + 第 1–24 课全覆盖）适用阶段：零基础假名通关后 → JLPT N5 完整闭环建议通关周期：4–6 周（每周 4–6 课，约 1–1.5 个单元）学习场景：日间工位静默阅读 &amp;#x2F; 刷卡 + 晚间通勤跟读听力核心工具链：AnkiWeb + Yomitan + 第三版官方配套音频
 
 
-                
-            </div>
-
-        </div>
-
-        <div class="page-main-content-bottom">
-            <footer class="footer">
-    <div class="info-container">
-        <div class="copyright-info info-item">
-            &copy;
-            
-              <span>2020</span>
-              -
-            
-            2025&nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;<a href="/">曹小白</a>
-        </div>
+一、全套笔记定位与《新标日》第三版关键升级
+精准对齐 N5 闭环：上册 24 课与 JLPT N5 考点几乎 1:1 对齐。尤其是第 22–24 课才正式引入的简体（普通体）与引用&amp;
         
-            <script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-            <div class="website-count info-item">
-                
-                    <span id="busuanzi_container_site_uv">
-                        Visitor Count&nbsp;<span id="busuanzi_value_site_uv"></span>&ensp;
-                    </span>
-                
-                
-                    <span id="busuanzi_container_site_pv">
-                        Totalview&nbsp;<span id="busuanzi_value_site_pv"></span>
-                    </span>
-                
-            </div>
-        
-        <div class="theme-info info-item">
-            Powered by <a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;|&nbsp;Theme&nbsp;<a class="theme-version" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v0.3.3</a>
-        </div>
-        
-        
+      </article>
     </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-right" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/01_%E8%AF%AD%E9%9F%B3%E4%B8%8E%E5%A3%B0%E8%B0%83%E5%BA%95%E5%B1%82%E6%9E%B6%E6%9E%84/" aria-label="入门篇：语音与声调底层架构（第 1 周核心）"></a>
+    
+    
+    <div class="post-cover-right">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="入门篇：语音与声调底层架构（第 1 周核心）" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>1.6k words</span>
+        <span><span class="icon-clock"></span>5 mins</span>
+      </div>
+      <h2 class="post-title">入门篇：语音与声调底层架构（第 1 周核心）</h2>
+      <article class="post-article">
+        
+          入门篇：语音与声调底层架构（第 1 周核心）
+核心定位：《新标日》第三版重写并强化了入门单元的语音与声调编排。自学阶段无需死抠语言学术语，第 1 周只需锁定决定口音上限的四大物理机制，彻底切断罗马音依赖，为后续记词与影子跟读打底。
+
+
+一、决定口音上限的四大物理机制1. 五个元音的「小口型锁定」
+核心原理：日语五个元音 あ（a）・い（i）・う（u）・え（e）・お（o） 的嘴型幅度、舌位移动和肌肉紧张度整体都比汉语更克制、更集中。
+**最易踩坑元音 う（u）**：
+中文母语者极易将 う 发成汉语的“乌”（双唇向前嘟圆）。
+正确动作：う 绝不嘟嘴，保持双唇自然微扁平、略微放松，仅靠舌根轻轻后缩发声
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-left" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit01_%E9%9D%99%E6%80%81%E4%B8%96%E7%95%8C%E4%B8%8E%E5%AD%98%E5%9C%A8%E5%AE%9A%E4%BD%8D/L01_%E5%88%A4%E6%96%AD%E5%8F%A5%E5%9F%BA%E7%9F%B3/" aria-label="第 1 课：判断句基石（N1 は N2 です / 所属 の / 人称与礼貌称呼）"></a>
+    
+    
+    <div class="post-cover-left">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="第 1 课：判断句基石（N1 は N2 です / 所属 の / 人称与礼貌称呼）" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>2.2k words</span>
+        <span><span class="icon-clock"></span>8 mins</span>
+      </div>
+      <h2 class="post-title">第 1 课：判断句基石（N1 は N2 です / 所属 の / 人称与礼貌称呼）</h2>
+      <article class="post-article">
+        
+          第 1 课：判断句基石（N1 は N2 です &amp;#x2F; 所属 の &amp;#x2F; 人称与礼貌称呼）
+单元定位：Unit 01 · 静态世界与存在定位（L01–L04）建议耗时：工位静默建模 10m + 词卡录入 20m + 语境拆解 15m + 晚间有声跟读 20–30m
+
+
+一、核心定位第 1 课解决日语句子最底层的“建立身份与归属”问题：
+
+你是谁 &amp;#x2F; 这是什么（A は B です 判断句骨架）
+谁属于哪里 &amp;#x2F; 什么是什么的属性（N1 の N2 所属连接）
+初步建立日语句子“敬体 vs 简体”双轨意识，并一次性排清中文母语者在称呼（〜さん）、否定词与书面标点上的初期雷区
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-right" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit01_%E9%9D%99%E6%80%81%E4%B8%96%E7%95%8C%E4%B8%8E%E5%AD%98%E5%9C%A8%E5%AE%9A%E4%BD%8D/L02_%E6%8C%87%E7%A4%BA%E4%BB%A3%E8%AF%8D%E4%B8%8E%E4%BA%8B%E7%89%A9%E5%AE%9A%E4%BD%8D/" aria-label="第 2 课：指示代词与事物定位（これ / この + N / なん・なに / 选择疑问）"></a>
+    
+    
+    <div class="post-cover-right">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="第 2 课：指示代词与事物定位（これ / この + N / なん・なに / 选择疑问）" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>1.8k words</span>
+        <span><span class="icon-clock"></span>6 mins</span>
+      </div>
+      <h2 class="post-title">第 2 课：指示代词与事物定位（これ / この + N / なん・なに / 选择疑问）</h2>
+      <article class="post-article">
+        
+          第 2 课：指示代词与事物定位（これ &amp;#x2F; この + N &amp;#x2F; なん・なに &amp;#x2F; 选择疑问）
+单元定位：Unit 01 · 静态世界与存在定位（L01–L04）建议耗时：工位静默建模 10m + 词卡录入 20m + 语境拆解 15m + 晚间有声跟读 20–30m
+
+
+一、核心定位第 2 课正式建立日语「こそあど（指示代词）」空间切割模型的前半部分——事物指代与名词限定，同时打通两个极具实用价值的工具句型：
+
+单独指物（これ/それ/あれ/どれ） vs 修饰名词（この/その/あの/どの + N） 的词性分工。
+何（なん / なに） 的读音分流规律，以及避开“用 はい/い
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-left" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit01_%E9%9D%99%E6%80%81%E4%B8%96%E7%95%8C%E4%B8%8E%E5%AD%98%E5%9C%A8%E5%AE%9A%E4%BD%8D/L03_%E5%9C%BA%E6%89%80%E6%8C%87%E7%A4%BA%E4%B8%8E%E6%96%B9%E5%90%91%E7%A4%BC%E8%B2%8C/" aria-label="第 3 课：场所指示与方向礼貌（ここ / こちら / いくら / こそあど收束）"></a>
+    
+    
+    <div class="post-cover-left">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="第 3 课：场所指示与方向礼貌（ここ / こちら / いくら / こそあど收束）" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>1.9k words</span>
+        <span><span class="icon-clock"></span>7 mins</span>
+      </div>
+      <h2 class="post-title">第 3 课：场所指示与方向礼貌（ここ / こちら / いくら / こそあど收束）</h2>
+      <article class="post-article">
+        
+          第 3 课：场所指示与方向礼貌（ここ &amp;#x2F; こちら &amp;#x2F; いくら &amp;#x2F; こそあど收束）
+单元定位：Unit 01 · 静态世界与存在定位（L01–L04）建议耗时：工位静默建模 10m + 词卡录入 20m + 语境拆解 15m + 晚间有声跟读 20–30m
+
+
+一、核心定位第 3 课补齐「こそあど（指示代词）」二维矩阵的后两行——场所与方向&amp;#x2F;礼貌指代，并接入日常问路、问楼层与问价（いくら）的高频交互：
+
+完成 こそあど 全 16 宫格横纵联动，彻底告别“这里&amp;#x2F;那里&amp;#x2F;这边&amp;#x2F;那边”混用。
+掌握“某物&amp;#x2F;某场所位于何处”的定
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-right" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit01_%E9%9D%99%E6%80%81%E4%B8%96%E7%95%8C%E4%B8%8E%E5%AD%98%E5%9C%A8%E5%AE%9A%E4%BD%8D/L04_%E5%AD%98%E5%9C%A8%E5%8F%A5%E4%B8%8E%E3%81%AF%E3%81%8C%E5%90%AF%E8%92%99/" aria-label="第 4 课：存在句与 は / が 启蒙（ある・いる / 方位词 / と vs や / 全面否定）"></a>
+    
+    
+    <div class="post-cover-right">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="第 4 课：存在句与 は / が 启蒙（ある・いる / 方位词 / と vs や / 全面否定）" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>2.6k words</span>
+        <span><span class="icon-clock"></span>9 mins</span>
+      </div>
+      <h2 class="post-title">第 4 课：存在句与 は / が 启蒙（ある・いる / 方位词 / と vs や / 全面否定）</h2>
+      <article class="post-article">
+        
+          第 4 课：存在句与 は &amp;#x2F; が 启蒙（ある・いる &amp;#x2F; 方位词 &amp;#x2F; と vs や &amp;#x2F; 全面否定）
+单元定位：Unit 01 · 静态世界与存在定位（L01–L04）建议耗时：工位静默建模 10m + 词卡录入 20m + 语境拆解 15m + 晚间有声跟读 20–30m
+
+
+一、核心定位第 4 课是 Unit 01 的收官与第一个重大语法跨越——从“A 是 B”的静态判断句，跨入“某处存在某人&amp;#x2F;某物”的存在句，同时也是全书第一次引入动词（ある &amp;#x2F; いる）：
+
+严格区分无生命&amp;#x2F;植物（ある）与有生命人&amp;#x2F;动物（いる），并
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-left" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit02_%E5%8A%A8%E6%80%81%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%8A%A9%E8%AF%8D/L05_%E6%97%B6%E9%97%B4%E8%A1%A8%E8%BE%BE%E4%B8%8E%E5%8A%A8%E8%AF%8D%E3%81%BE%E3%81%99%E5%BD%A2/" aria-label="L05：时间表达与动词ます形"></a>
+    
+    
+    <div class="post-cover-left">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="L05：时间表达与动词ます形" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>0 words</span>
+        <span><span class="icon-clock"></span>1 min</span>
+      </div>
+      <h2 class="post-title">L05：时间表达与动词ます形</h2>
+      <article class="post-article">
+        
+          
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+      <div class="post-wrapper">
+  <div class="post-wrap-right" data-aos="fade-up">
+    
+      <a class="post-link" href="/2026/12/09/Japanese_N5_Notes/Unit02_%E5%8A%A8%E6%80%81%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%8A%A9%E8%AF%8D/L06_%E7%A7%BB%E5%8A%A8%E5%8A%A8%E8%AF%8D%E4%B8%8E%E4%BA%A4%E9%80%9A%E5%B7%A5%E5%85%B7/" aria-label="L06：移动动词与交通工具"></a>
+    
+    
+    <div class="post-cover-right">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="L06：移动动词与交通工具" class="lazyload">
+        
+      
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-09</span>
+        
+        <span><span class="icon-pencil"></span>0 words</span>
+        <span><span class="icon-clock"></span>1 min</span>
+      </div>
+      <h2 class="post-title">L06：移动动词与交通工具</h2>
+      <article class="post-article">
+        
+          
+        
+      </article>
+    </div>
+  </div>
+</div>
+      
+    
+  
+
+
+  <nav id="page-nav" data-aos="fade-up">
+    
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" href="/page/2/">Next &raquo;</a>
+  </nav>
+
+
+</section>
+        </div>
+        <footer id="footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    
+    <div>
+      <span class="icon-copyright"></span>
+      
+      
+      
+        2020-2026
+      
+      <span class="footer-info-sep rotate"></span>
+      John Doe
+    </div>
+    
+      <div>
+        Powered by&nbsp;<a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
+        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener external nofollow noreferrer" target="_blank">Reimu</a>
+      </div>
+    
+    
+      <div>
+        <span class="icon-brush"></span>
+        123.9k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        07:45
+      </div>
+    
+    
+    
+    
+    
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">Number of visits&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">Number of visitors&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+    
+  </div>
 </footer>
+
+        
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav">
+  <div class="sidebar-wrap">
+    
+      <div class="sidebar-author">
+  <img data-src="/avatar/avatar.webp" data-sizes="auto" alt="John Doe" class="lazyload">
+  <div class="sidebar-author-name">John Doe</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>Post</div>
+    <div class="sidebar-state-number">39</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>Category</div>
+    <div class="sidebar-state-number">3</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>Tag</div>
+    <div class="sidebar-state-number">15</div>
+  </div>
+</div>
+<div class="sidebar-social">
+  
+</div>
+<div class="sidebar-menu">
+  
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
         </div>
-    </div>
-
+        <div class="sidebar-menu-link">Home</div>
+      </div>
     
-
-    <div class="right-bottom-side-tools">
-        <div class="side-tools-container">
-    <ul class="side-tools-list">
-        <li class="tools-item tool-font-adjust-plus flex-center">
-            <i class="fas fa-search-plus"></i>
-        </li>
-
-        <li class="tools-item tool-font-adjust-minus flex-center">
-            <i class="fas fa-search-minus"></i>
-        </li>
-
-        <li class="tools-item tool-expand-width flex-center">
-            <i class="fas fa-arrows-alt-h"></i>
-        </li>
-
-        <li class="tools-item tool-dark-light-toggle flex-center">
-            <i class="fas fa-moon"></i>
-        </li>
-
-        <!-- rss -->
-        
-
-        
-            <li class="tools-item tool-scroll-to-top flex-center">
-                <i class="fas fa-arrow-up"></i>
-            </li>
-        
-
-        <li class="tools-item tool-scroll-to-bottom flex-center">
-            <i class="fas fa-arrow-down"></i>
-        </li>
-    </ul>
-
-    <ul class="exposed-tools-list">
-        <li class="tools-item tool-toggle-show flex-center">
-            <i class="fas fa-cog fa-spin"></i>
-        </li>
-        
-    </ul>
-</div>
-
-    </div>
-
-    
-
-    <div class="image-viewer-container">
-    <img src="">
-</div>
-
-
-    
-        <div class="search-pop-overlay">
-    <div class="popup search-popup">
-        <div class="search-header">
-          <span class="search-input-field-pre">
-            <i class="fas fa-keyboard"></i>
-          </span>
-            <div class="search-input-container">
-                <input autocomplete="off"
-                       autocorrect="off"
-                       autocapitalize="off"
-                       placeholder="Search..."
-                       spellcheck="false"
-                       type="search"
-                       class="search-input"
-                >
-            </div>
-            <span class="popup-btn-close">
-                <i class="fas fa-times"></i>
-            </span>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
         </div>
-        <div id="search-result">
-            <div id="no-result">
-                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
-            </div>
+        <div class="sidebar-menu-link">Archives</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
         </div>
+        <div class="sidebar-menu-link">About</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          
+            &#xe62b;
+          
+        </div>
+        <div class="sidebar-menu-link">Friend</div>
+      </div>
+    
+  
+</div>
+
+    
+  </div>
+  
+</nav>
+
     </div>
+    
+    
+    
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+
+
+
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.1.1/dist/index.umd.js" integrity="sha384-8LyaidD9GPxQQgLJO&#x2F;WRw&#x2F;O2h3BoNq&#x2F;ApI&#x2F;ecpvM6RsrCz2qP2ppBXUKihP4V&#x2F;2d" crossorigin="anonymous"></script>
+
+  <script>
+    window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'))
+  </script>
+
+
+
+
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+       
+    
+    
+      
+    
+    
+  </div>
 </div>
 
-    
 
-</main>
-
-
-
-
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/main.js"></script>
-
-<script src="/js/header-shrink.js"></script>
-
-<script src="/js/back2top.js"></script>
-
-<script src="/js/dark-light-toggle.js"></script>
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.9.1' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
 
 
 
-    
-<script src="/js/local-search.js"></script>
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
 
 
 
-
-    
-<script src="/js/code-copy.js"></script>
-
-
-
-
-    
-<script src="/js/lazyload.js"></script>
-
-
-
-<div class="post-scripts pjax">
-    
-</div>
-
-
-    
-<script src="/js/libs/pjax.min.js"></script>
 
 <script>
-    window.addEventListener('DOMContentLoaded', () => {
-        window.pjax = new Pjax({
-            selectors: [
-                'head title',
-                '.page-container',
-                '.pjax'
-            ],
-            history: true,
-            debug: false,
-            cacheBust: false,
-            timeout: 0,
-            analytics: false,
-            currentUrlFullReload: false,
-            scrollRestoration: false,
-            // scrollTo: true,
-        });
-
-        document.addEventListener('pjax:send', () => {
-            REDEFINE.utils.pjaxProgressBarStart();
-        });
-
-        document.addEventListener('pjax:complete', () => {
-            REDEFINE.utils.pjaxProgressBarEnd();
-            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'));
-            REDEFINE.refresh();
-        });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
     });
+  }
 </script>
 
 
 
-</body>
-</html>
+
+
+
+
+
+
+    
+  </body>
+  </html>
+
