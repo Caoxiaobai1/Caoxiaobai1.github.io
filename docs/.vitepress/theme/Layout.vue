@@ -2,6 +2,10 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import {
+  NolebaseEnhancedReadabilitiesMenu,
+  NolebaseEnhancedReadabilitiesScreenMenu,
+} from '@nolebase/vitepress-plugin-enhanced-readabilities/client'
 import PureModeToggle from './components/PureModeToggle.vue'
 
 const { Layout } = DefaultTheme
@@ -38,7 +42,12 @@ onUnmounted(() => {
     }"
   >
     <template #nav-bar-content-after>
+      <NolebaseEnhancedReadabilitiesMenu />
       <PureModeToggle />
+    </template>
+
+    <template #nav-screen-content-after>
+      <NolebaseEnhancedReadabilitiesScreenMenu />
     </template>
   </Layout>
 </template>
