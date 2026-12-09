@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useRouter } from 'vitepress'
 import type { PortalStats } from '../sidebar.mts'
 
 declare const __PORTAL_STATS__: PortalStats | undefined
@@ -24,6 +25,13 @@ const categoryDescriptions: Record<string, string> = {
 }
 
 const recentExpanded = ref(true)
+const router = useRouter()
+
+function handleCardClick(e: MouseEvent, link: string) {
+  const target = e.target as HTMLElement | null
+  if (target?.closest('a')) return
+  router.go(link)
+}
 </script>
 
 <template>
@@ -115,6 +123,9 @@ const recentExpanded = ref(true)
             v-for="cat in stats.categories"
             :key="cat.key"
             class="category-card"
+            tabindex="0"
+            @click="handleCardClick($event, cat.link)"
+            @keydown.enter.self="router.go(cat.link)"
           >
             <div class="card-head">
               <a :href="cat.link" class="card-title-group">
@@ -479,6 +490,7 @@ const recentExpanded = ref(true)
   flex-direction: column;
   justify-content: space-between;
   min-height: 176px;
+  cursor: pointer;
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
@@ -490,6 +502,10 @@ const recentExpanded = ref(true)
   transform: translateY(-4px);
   border-color: var(--vp-c-brand-1);
   box-shadow: var(--anime-card-hover-shadow);
+}
+
+.category-card:hover .card-title {
+  color: var(--vp-c-brand-1);
 }
 
 .card-head {
