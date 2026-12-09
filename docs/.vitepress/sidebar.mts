@@ -236,19 +236,27 @@ export function getPortalStats(): PortalStats {
         { text: '语音声调', link: '/japanese/01_语音与声调底层架构' },
         { text: 'Unit01', link: '/japanese/Unit01_静态世界与存在定位/L01_判断句基石' },
       ]
+    } else if (d.key === 'finance') {
+      quickLinks = [
+        { text: '小狗钱钱', link: '/finance/小狗钱钱' },
+        { text: '利率传导框架', link: '/finance/01_宏观经济与利率传导框架' },
+        { text: '财报与估值', link: '/finance/02_财务报表分析与估值基础' },
+      ]
     } else if (d.key === 'civil-service') {
       quickLinks = [
         { text: '言语理解', link: '/civil-service/言语' },
-        { text: '推理判断', link: '/civil-service/推理判断' },
+        { text: '图形推理', link: '/civil-service/图形推理' },
+        { text: '申论作文', link: '/civil-service/申论-作文' },
       ]
     } else if (d.key === 'tech') {
       quickLinks = [
+        { text: 'Claude Code', link: '/tech/Claude%20Code官网教程' },
         { text: 'Flink基础入门', link: '/tech/Flink基础入门' },
-        { text: 'Markdown学习', link: '/tech/Markdown学习' },
-        { text: 'VitePress架构', link: '/tech/01_VitePress静态站点架构实践' },
+        { text: 'spring-ai实践', link: '/tech/spring-ai实践' },
       ]
     } else if (d.key === 'personal') {
       quickLinks = [
+        { text: '从零吉他教程一', link: '/personal/从零吉他教程一' },
         { text: '行楷字帖一', link: '/personal/行楷字帖一' },
         { text: '年度阅读清单', link: '/personal/01_年度阅读清单与复盘模板' },
       ]
@@ -266,11 +274,11 @@ export function getPortalStats(): PortalStats {
   const totalDocs = categories.reduce((sum, c) => sum + c.docCount, 0)
 
   const recentLinks = [
+    { text: '小狗钱钱读书笔记', category: '金融', link: '/finance/小狗钱钱' },
+    { text: 'Claude Code官网教程', category: '编程技术', link: '/tech/Claude%20Code官网教程' },
+    { text: '图形推理图解汇总', category: '公考', link: '/civil-service/图形推理' },
     { text: 'L04 存在句与はが启蒙', category: '日语', link: '/japanese/Unit01_静态世界与存在定位/L04_存在句与はが启蒙' },
-    { text: 'Flink基础入门', category: '编程技术', link: '/tech/Flink基础入门' },
-    { text: '行楷字帖一', category: '个人文档', link: '/personal/行楷字帖一' },
-    { text: '推理判断 · 归因论证', category: '公考', link: '/civil-service/推理判断' },
-    { text: '核心语法与长难句拆解', category: '英语', link: '/english/01_核心语法与长难句拆解' },
+    { text: '从零吉他教程一', category: '个人文档', link: '/personal/从零吉他教程一' },
   ]
 
   return {

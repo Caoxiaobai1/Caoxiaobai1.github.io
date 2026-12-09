@@ -31,6 +31,8 @@ export default defineConfig({
   },
 
   markdown: {
+    math: true,
+    attrs: { disable: true },
     config(md) {
       const defaultCodeInline = md.renderer.rules.code_inline
       md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
