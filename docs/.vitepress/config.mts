@@ -6,7 +6,7 @@ const portalStats = getPortalStats()
 export default defineConfig({
   lang: 'zh-CN',
   appearance: 'dark',
-  title: '汐见研习社',
+  title: 'DON\'T SAY "LAZY"',
   description: '逢魔时刻 · 个人体系化知识库与阅读空间',
   cleanUrls: true,
   ignoreDeadLinks: true,
@@ -63,7 +63,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    siteTitle: '汐见研习社',
+    siteTitle: 'DON\'T SAY "LAZY"',
     logo: '/images/avatar.jpg',
 
     nav: [

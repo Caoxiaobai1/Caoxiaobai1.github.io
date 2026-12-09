@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 汐见研习社 · 知识库
+title: 'DON''T SAY "LAZY"'
 ---
 
 <HomePortal />

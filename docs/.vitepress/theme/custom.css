@@ -416,9 +416,22 @@ html.pure-mode .VPNavBar {
 }
 
 html.pure-mode .VPNavBarTitle .logo,
+html.pure-mode .home-bg-layer,
 html.pure-mode .home-banner,
 html.pure-mode .profile-avatar-wrap {
   display: none !important;
+}
+
+html.pure-mode .home-portal {
+  background: var(--vp-c-bg);
+}
+
+html.pure-mode .profile-card,
+html.pure-mode .category-card {
+  background: var(--vp-c-bg-soft) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 html.pure-mode .home-main-grid {

@@ -28,17 +28,21 @@ const recentExpanded = ref(true)
 
 <template>
   <div class="home-portal">
-    <!-- 1. 顶部全宽二次元大横幅 -->
-    <section class="home-banner">
+    <!-- 1. 全屏铺满的二次元背景层（仅首页生效，纯净模式下自动隐藏） -->
+    <div class="home-bg-layer" aria-hidden="true">
       <img
         src="/images/banner.jpg"
-        alt="汐见研习社暮色横幅"
+        alt="DON'T SAY LAZY 全屏背景壁纸"
         class="home-banner-img"
       />
-      <div class="home-banner-mask" aria-hidden="true" />
+      <div class="home-banner-mask" />
+    </div>
+
+    <!-- 顶部留白与标题区：完整呈现背景画面 -->
+    <section class="home-banner">
       <div class="home-banner-inner">
         <div class="home-banner-copy">
-          <h1 class="home-banner-title">汐见研习社</h1>
+          <h1 class="home-banner-title">DON'T SAY "LAZY"</h1>
           <p class="home-banner-subtitle">
             逢魔时刻的静默书房 · 在暮色与微光里构建长期可复用的知识体系
           </p>
@@ -54,13 +58,13 @@ const recentExpanded = ref(true)
           <div class="profile-avatar-wrap">
             <img
               src="/images/avatar.jpg"
-              alt="汐见个人头像"
+              alt="小白个人头像"
               class="profile-avatar"
             />
           </div>
 
           <div class="profile-identity">
-            <h2 class="profile-name">汐见 · Shiori</h2>
+            <h2 class="profile-name">小白</h2>
             <p class="profile-bio">
               工位静默学习者 / 长期主义笔记归档中
             </p>
@@ -186,41 +190,64 @@ const recentExpanded = ref(true)
 
 <style scoped>
 .home-portal {
+  position: relative;
   min-height: 100vh;
-  background: var(--vp-c-bg);
+  background: transparent;
 }
 
-/* 1. 顶部全宽二次元大横幅 */
-.home-banner {
-  position: relative;
-  width: 100%;
-  height: 42vh;
-  min-height: 320px;
-  max-height: 440px;
+/* 1. 全屏铺满背景壁纸 */
+.home-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .home-banner-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center center;
   display: block;
 }
 
 .home-banner-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(20, 18, 27, 0.18) 0%, transparent 45%, var(--vp-c-bg) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 18, 27, 0.16) 0%,
+    rgba(20, 18, 27, 0.1) 45%,
+    rgba(26, 24, 34, 0.62) 100%
+  );
   pointer-events: none;
 }
 
+:global(html:not(.dark)) .home-banner-mask {
+  background: linear-gradient(
+    to bottom,
+    rgba(251, 247, 244, 0.12) 0%,
+    rgba(251, 247, 244, 0.08) 45%,
+    rgba(251, 247, 244, 0.62) 100%
+  );
+}
+
+.home-banner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 58vh;
+  min-height: 400px;
+  max-height: 620px;
+}
+
 .home-banner-inner {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  height: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px 86px;
+  padding: 0 24px 72px;
   display: flex;
   align-items: flex-end;
   pointer-events: none;
@@ -268,11 +295,17 @@ const recentExpanded = ref(true)
 }
 
 .profile-card {
-  background: var(--vp-c-bg-soft);
+  background: rgba(35, 32, 46, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
   padding: 24px 20px 20px;
   box-shadow: var(--anime-card-shadow);
+}
+
+:global(html:not(.dark)) .profile-card {
+  background: rgba(251, 247, 244, 0.86);
 }
 
 .profile-avatar-wrap {
@@ -435,7 +468,9 @@ const recentExpanded = ref(true)
 }
 
 .category-card {
-  background: var(--vp-c-bg-soft);
+  background: rgba(35, 32, 46, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
   padding: 22px 22px 20px;
@@ -445,6 +480,10 @@ const recentExpanded = ref(true)
   justify-content: space-between;
   min-height: 176px;
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+:global(html:not(.dark)) .category-card {
+  background: rgba(251, 247, 244, 0.86);
 }
 
 .category-card:hover {
