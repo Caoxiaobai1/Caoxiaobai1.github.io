@@ -1,0 +1,282 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import type { DefaultTheme } from 'vitepress'
+
+const DOCS_ROOT = path.resolve(import.meta.dirname, '..')
+
+export interface CategorySummary {
+  key: string
+  title: string
+  link: string
+  docCount: number
+  quickLinks: { text: string; link: string }[]
+}
+
+export interface PortalStats {
+  totalDocs: number
+  categoryCount: number
+  categories: CategorySummary[]
+  recentLinks: { text: string; category: string; link: string }[]
+}
+
+interface FrontmatterMeta {
+  title?: string
+  date?: string
+  tags?: string[]
+}
+
+function parseFrontmatter(content: string): FrontmatterMeta {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!match) return {}
+  const meta: FrontmatterMeta = {}
+  for (const line of match[1].split(/\r?\n/)) {
+    const kv = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/)
+    if (!kv) continue
+    const [, key, rawVal] = kv
+    const val = rawVal.trim().replace(/^['"]|['"]$/g, '')
+    if (key === 'title' && val) meta.title = val
+    if (key === 'date' && val) meta.date = val
+    if (key === 'tags' && val) {
+      meta.tags = val
+        .replace(/^\[|\]$/g, '')
+        .split(/[,，]/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    }
+  }
+  return meta
+}
+
+/**
+ * 判断 Markdown 除去 Frontmatter 后是否有实质正文（过滤空占位文件）
+ */
+function hasMarkdownBody(content: string): boolean {
+  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').trim()
+  return body.length > 0
+}
+
+function normalizeSortKey(name: string): string {
+  const cnMap: Record<string, string> = {
+    一: '01',
+    二: '02',
+    三: '03',
+    四: '04',
+    五: '05',
+    六: '06',
+    七: '07',
+    八: '08',
+    九: '09',
+    十: '10',
+  }
+  return name.replace(/[一二三四五六七八九十]/g, (ch) => cnMap[ch] ?? ch)
+}
+
+/**
+ * 清洗文件名与目录名中冗余的前缀数字和下划线，输出干净中文层级标题
+ */
+export function cleanDisplayTitle(rawName: string): string {
+  const base = rawName.replace(/\.md$/i, '')
+  if (/^\d+_README_/i.test(base)) {
+    return base.replace(/^\d+_README_/i, '').replace(/_/g, ' ')
+  }
+  if (/^\d+_/.test(base)) {
+    return base.replace(/^\d+_/, '').replace(/_/g, ' ')
+  }
+  return base.replace(/_/g, ' ')
+}
+
+function getFileDisplayTitle(content: string, filename: string): string {
+  // 对编号课次或日语体系文件保持简洁文件名标题，避免超长 title 撑破侧边栏
+  if (/^(\d+_|L\d+_)/.test(filename)) {
+    return cleanDisplayTitle(filename)
+  }
+  const meta = parseFrontmatter(content)
+  if (meta.title && filename !== 'index.md') {
+    return meta.title
+  }
+  return cleanDisplayTitle(filename)
+}
+
+export function generateCategorySidebar(
+  categoryDir: string,
+  overviewTitle: string
+): DefaultTheme.SidebarItem[] {
+  const baseDir = path.join(DOCS_ROOT, categoryDir)
+  if (!fs.existsSync(baseDir)) return []
+
+  const items: DefaultTheme.SidebarItem[] = []
+  const indexPath = path.join(baseDir, 'index.md')
+  if (fs.existsSync(indexPath) && hasMarkdownBody(fs.readFileSync(indexPath, 'utf8'))) {
+    items.push({ text: overviewTitle, link: `/${categoryDir}/` })
+  }
+
+  const entries = fs
+    .readdirSync(baseDir, { withFileTypes: true })
+    .filter((e) => !e.name.startsWith('.'))
+    .sort((a, b) =>
+      normalizeSortKey(a.name).localeCompare(normalizeSortKey(b.name), 'zh-CN', { numeric: true })
+    )
+
+  const rootFiles: DefaultTheme.SidebarItem[] = []
+  const dirGroups: DefaultTheme.SidebarItem[] = []
+  const taggedGroups = new Map<string, DefaultTheme.SidebarItem[]>()
+
+  for (const entry of entries) {
+    const fullPath = path.join(baseDir, entry.name)
+    if (entry.isFile() && entry.name.endsWith('.md')) {
+      if (entry.name.toLowerCase() === 'index.md') continue
+      const content = fs.readFileSync(fullPath, 'utf8')
+      if (!hasMarkdownBody(content)) continue
+
+      const slug = entry.name.replace(/\.md$/i, '')
+      const meta = parseFrontmatter(content)
+      const label = getFileDisplayTitle(content, entry.name)
+      const navItem: DefaultTheme.SidebarItem = {
+        text: label,
+        link: `/${categoryDir}/${slug}`,
+      }
+
+      if (meta.tags && meta.tags.length > 0 && categoryDir === 'civil-service') {
+        const tag = `${meta.tags[0]}专项`
+        if (!taggedGroups.has(tag)) taggedGroups.set(tag, [])
+        taggedGroups.get(tag)!.push(navItem)
+      } else {
+        rootFiles.push(navItem)
+      }
+    } else if (entry.isDirectory()) {
+      const subFiles = fs
+        .readdirSync(fullPath, { withFileTypes: true })
+        .filter((f) => f.isFile() && f.name.endsWith('.md'))
+        .filter((f) => hasMarkdownBody(fs.readFileSync(path.join(fullPath, f.name), 'utf8')))
+        .sort((a, b) =>
+          normalizeSortKey(a.name).localeCompare(normalizeSortKey(b.name), 'zh-CN', {
+            numeric: true,
+          })
+        )
+
+      if (subFiles.length === 0) continue
+
+      dirGroups.push({
+        text: cleanDisplayTitle(entry.name),
+        collapsed: false,
+        items: subFiles.map((f) => ({
+          text: cleanDisplayTitle(f.name),
+          link: `/${categoryDir}/${entry.name}/${f.name.replace(/\.md$/i, '')}`,
+        })),
+      })
+    }
+  }
+
+  for (const [groupTitle, groupItems] of taggedGroups.entries()) {
+    dirGroups.push({
+      text: groupTitle,
+      collapsed: false,
+      items: groupItems,
+    })
+  }
+
+  return [...items, ...rootFiles, ...dirGroups]
+}
+
+export function generateAllSidebars(): DefaultTheme.Sidebar {
+  return {
+    '/japanese/': generateCategorySidebar('japanese', '日语总览'),
+    '/english/': generateCategorySidebar('english', '英语总览'),
+    '/finance/': generateCategorySidebar('finance', '金融总览'),
+    '/civil-service/': generateCategorySidebar('civil-service', '公考总览'),
+    '/tech/': generateCategorySidebar('tech', '技术总览'),
+    '/personal/': generateCategorySidebar('personal', '个人文档总览'),
+  }
+}
+
+function collectNonEmptyDocs(dirPath: string, prefix: string): { text: string; link: string }[] {
+  if (!fs.existsSync(dirPath)) return []
+  const results: { text: string; link: string }[] = []
+  const entries = fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .sort((a, b) =>
+      normalizeSortKey(a.name).localeCompare(normalizeSortKey(b.name), 'zh-CN', { numeric: true })
+    )
+
+  for (const entry of entries) {
+    const fullPath = path.join(dirPath, entry.name)
+    if (entry.isFile() && entry.name.endsWith('.md')) {
+      if (entry.name.toLowerCase() === 'index.md') continue
+      const content = fs.readFileSync(fullPath, 'utf8')
+      if (!hasMarkdownBody(content)) continue
+      const slug = entry.name.replace(/\.md$/i, '')
+      results.push({
+        text: getFileDisplayTitle(content, entry.name),
+        link: `${prefix}/${slug}`,
+      })
+    } else if (entry.isDirectory() && !entry.name.startsWith('.')) {
+      results.push(...collectNonEmptyDocs(fullPath, `${prefix}/${entry.name}`))
+    }
+  }
+  return results
+}
+
+export function getPortalStats(): PortalStats {
+  const defs = [
+    { key: 'japanese', title: '日语' },
+    { key: 'english', title: '英语' },
+    { key: 'finance', title: '金融' },
+    { key: 'civil-service', title: '公考' },
+    { key: 'tech', title: '编程技术' },
+    { key: 'personal', title: '个人文档' },
+  ]
+
+  const categories: CategorySummary[] = defs.map((d) => {
+    const docs = collectNonEmptyDocs(path.join(DOCS_ROOT, d.key), `/${d.key}`)
+    let quickLinks = docs.slice(0, 3)
+
+    if (d.key === 'japanese') {
+      quickLinks = [
+        { text: '学习总纲', link: '/japanese/00_README_学习总纲与4至6周SOP' },
+        { text: '语音声调', link: '/japanese/01_语音与声调底层架构' },
+        { text: 'Unit01', link: '/japanese/Unit01_静态世界与存在定位/L01_判断句基石' },
+      ]
+    } else if (d.key === 'civil-service') {
+      quickLinks = [
+        { text: '言语理解', link: '/civil-service/言语' },
+        { text: '推理判断', link: '/civil-service/推理判断' },
+      ]
+    } else if (d.key === 'tech') {
+      quickLinks = [
+        { text: 'Flink基础入门', link: '/tech/Flink基础入门' },
+        { text: 'Markdown学习', link: '/tech/Markdown学习' },
+        { text: 'VitePress架构', link: '/tech/01_VitePress静态站点架构实践' },
+      ]
+    } else if (d.key === 'personal') {
+      quickLinks = [
+        { text: '行楷字帖一', link: '/personal/行楷字帖一' },
+        { text: '年度阅读清单', link: '/personal/01_年度阅读清单与复盘模板' },
+      ]
+    }
+
+    return {
+      key: d.key,
+      title: d.title,
+      link: `/${d.key}/`,
+      docCount: docs.length,
+      quickLinks,
+    }
+  })
+
+  const totalDocs = categories.reduce((sum, c) => sum + c.docCount, 0)
+
+  const recentLinks = [
+    { text: 'L04 存在句与はが启蒙', category: '日语', link: '/japanese/Unit01_静态世界与存在定位/L04_存在句与はが启蒙' },
+    { text: 'Flink基础入门', category: '编程技术', link: '/tech/Flink基础入门' },
+    { text: '行楷字帖一', category: '个人文档', link: '/personal/行楷字帖一' },
+    { text: '推理判断 · 归因论证', category: '公考', link: '/civil-service/推理判断' },
+    { text: '核心语法与长难句拆解', category: '英语', link: '/english/01_核心语法与长难句拆解' },
+  ]
+
+  return {
+    totalDocs,
+    categoryCount: categories.length,
+    categories,
+    recentLinks,
+  }
+}

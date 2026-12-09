@@ -1,0 +1,334 @@
+/* ==========================================================================
+   逢魔时刻（Dusk Hour）· 二次元知识库视觉系统
+   ========================================================================== */
+
+:root {
+  /* 亮色模式（晨雾暖白） */
+  --vp-c-bg: #FBF7F4;
+  --vp-c-bg-alt: #F4EDE7;
+  --vp-c-bg-soft: #F3ECE6;
+  --vp-c-bg-mute: #EAE0D8;
+  --vp-c-brand-1: #D96B43;
+  --vp-c-brand-2: #C05632;
+  --vp-c-brand-3: #A64424;
+  --vp-c-brand-soft: rgba(217, 107, 67, 0.12);
+  --vp-c-text-1: #2D262B;
+  --vp-c-text-2: #6B6069;
+  --vp-c-divider: rgba(217, 107, 67, 0.16);
+
+  /* 全局中文无衬线字体栈（严格区分中日文字形） */
+  --vp-font-family-base: 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  --anime-nav-glass: rgba(251, 247, 244, 0.86);
+  --anime-card-shadow: 0 10px 30px rgba(45, 38, 43, 0.06);
+  --anime-card-hover-shadow: 0 14px 36px rgba(217, 107, 67, 0.14);
+}
+
+.dark {
+  /* 暗黑模式（逢魔时刻 · 默认模式） */
+  --vp-c-bg: #1A1822;
+  --vp-c-bg-alt: #14121B;
+  --vp-c-bg-soft: #23202E;
+  --vp-c-bg-mute: #2D293B;
+  --vp-c-brand-1: #F29E63;
+  --vp-c-brand-2: #E27D50;
+  --vp-c-brand-3: #C85A38;
+  --vp-c-brand-soft: rgba(242, 158, 99, 0.14);
+  --vp-c-text-1: #F1ECE9;
+  --vp-c-text-2: #B8AFC0;
+  --vp-c-divider: rgba(242, 158, 99, 0.15);
+
+  --anime-nav-glass: rgba(26, 24, 34, 0.84);
+  --anime-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --anime-card-hover-shadow: 0 16px 40px rgba(242, 158, 99, 0.16);
+}
+
+html,
+body {
+  font-family: var(--vp-font-family-base);
+}
+
+/* --------------------------------------------------------------------------
+   顶部导航栏：半透明毛玻璃 + 首页顶部未滚动透明融入横幅
+   -------------------------------------------------------------------------- */
+.VPNavBar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--anime-nav-glass) !important;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 50%;
+  border: 1.5px solid var(--vp-c-brand-1);
+  object-fit: cover;
+}
+
+/* 首页顶部未滚动时：导航栏完全透明融入横幅 */
+html:not(.pure-mode) .Layout.home-at-top .VPNavBar {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html:not(.pure-mode) .Layout.home-at-top .VPNavBar .VPNavBarTitle .title,
+html:not(.pure-mode) .Layout.home-at-top .VPNavBarMenuLink {
+  color: #f8f4f1 !important;
+  text-shadow: 0 2px 10px rgba(14, 12, 20, 0.7);
+}
+
+html:not(.pure-mode) .Layout.home-at-top .VPNavBarMenuLink.active {
+  color: #f29e63 !important;
+}
+
+html:not(.pure-mode) .Layout.home-at-top .DocSearch-Button {
+  background: rgba(26, 24, 34, 0.48) !important;
+  border-color: rgba(242, 158, 99, 0.28) !important;
+  color: #f1ece9 !important;
+}
+
+html:not(.pure-mode) .Layout.home-at-top .VPSwitchAppearance {
+  background-color: rgba(26, 24, 34, 0.48) !important;
+  border-color: rgba(242, 158, 99, 0.28) !important;
+}
+
+/* 首页 layout: page 让横幅直接贴顶 */
+html:not(.pure-mode) .Layout.is-home .VPContent.is-home,
+html:not(.pure-mode) .Layout.is-home .VPContent {
+  padding-top: 0 !important;
+}
+
+/* 侧边栏与内置搜索模态框圆润质感 */
+.VPSidebar {
+  background-color: var(--vp-c-bg-alt) !important;
+  border-right: 1px solid var(--vp-c-divider) !important;
+}
+
+.VPNavBar .VPNavBarSearch .DocSearch-Button,
+.VPLocalSearchBox .shell {
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   内页护眼与排版：干净底色 + 中日字体严格分离 + 表格 + details 卡片
+   -------------------------------------------------------------------------- */
+.VPDoc {
+  background-color: var(--vp-c-bg);
+}
+
+.vp-doc {
+  font-family: var(--vp-font-family-base);
+  line-height: 1.82;
+}
+
+/* 仅在 /japanese/ 路径下，对日文例句、行内假名/词条及词表日语列定向启用日文字体栈 */
+.is-japanese-doc .vp-doc .ja-inline,
+.is-japanese-doc .vp-doc :not(pre) > code.ja-inline,
+.is-japanese-doc .vp-doc table td:nth-child(1),
+.is-japanese-doc .vp-doc table td:nth-child(2),
+.is-japanese-doc .vp-doc table td:nth-child(5) {
+  font-family: var(--vp-font-family-jp);
+}
+
+.vp-doc :not(pre) > code {
+  background-color: var(--vp-c-bg-mute);
+  color: var(--vp-c-brand-1);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.91em;
+  font-weight: 500;
+}
+
+.vp-doc pre code {
+  font-family: var(--vp-font-family-mono);
+}
+
+/* 代码块与提示块圆润化 */
+.vp-doc div[class*='language-'],
+.vp-doc .custom-block {
+  border-radius: 12px;
+}
+
+/* 表格样式：横向平滑滚动、暖色微透明边框、表头柔光高亮 */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  margin: 18px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-brand-1) transparent;
+}
+
+.vp-doc table::-webkit-scrollbar {
+  height: 7px;
+}
+
+.vp-doc table::-webkit-scrollbar-thumb {
+  background: rgba(242, 158, 99, 0.42);
+  border-radius: 999px;
+}
+
+.vp-doc thead tr {
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), rgba(242, 158, 99, 0.05));
+}
+
+.vp-doc th {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 14px;
+  border-top: none;
+  border-left: none;
+  border-right: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
+  vertical-align: top;
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  border-right: none;
+  min-width: 220px;
+  white-space: normal;
+}
+
+.vp-doc th:not(:last-child),
+.vp-doc td:not(:last-child) {
+  white-space: nowrap;
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* <details> 自测题折叠块美化：圆角 10px、左侧 3px 琥珀金竖线、展开时背景微亮 */
+.vp-doc details {
+  margin: 18px 0;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vp-doc details[open] {
+  background: var(--vp-c-bg-mute);
+  box-shadow: 0 8px 24px rgba(242, 158, 99, 0.08);
+}
+
+.vp-doc details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.vp-doc details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc details > summary::before {
+  content: '▸';
+  display: inline-block;
+  font-size: 13px;
+  transition: transform 0.22s ease;
+}
+
+.vp-doc details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.vp-doc details > summary:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.vp-doc details > :not(summary) {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.vp-doc details > :last-child {
+  margin-bottom: 14px;
+}
+
+.vp-doc details > ol,
+.vp-doc details > ul {
+  padding-left: 36px;
+}
+
+/* --------------------------------------------------------------------------
+   「纯净模式」一键覆盖：隐藏横幅、头像与暖色装饰光效，回归极简素色文档模式
+   -------------------------------------------------------------------------- */
+html.pure-mode {
+  --vp-c-brand-1: #3b82f6;
+  --vp-c-brand-2: #60a5fa;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.1);
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f6f6f7;
+  --vp-c-bg-soft: #f6f6f7;
+  --vp-c-bg-mute: #eef0f3;
+  --vp-c-text-1: #1f2937;
+  --vp-c-text-2: #6b7280;
+  --vp-c-divider: #e5e7eb;
+}
+
+html.dark.pure-mode {
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #93c5fd;
+  --vp-c-brand-3: #3b82f6;
+  --vp-c-brand-soft: rgba(96, 165, 250, 0.12);
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-alt: #161618;
+  --vp-c-bg-soft: #202127;
+  --vp-c-bg-mute: #282932;
+  --vp-c-text-1: #f3f4f6;
+  --vp-c-text-2: #9ca3af;
+  --vp-c-divider: #2e2f38;
+}
+
+html.pure-mode .VPNavBar {
+  background-color: var(--vp-c-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.pure-mode .VPNavBarTitle .logo,
+html.pure-mode .home-banner,
+html.pure-mode .profile-avatar-wrap {
+  display: none !important;
+}
+
+html.pure-mode .home-main-grid {
+  margin-top: 32px !important;
+}
+
+html.pure-mode .profile-card,
+html.pure-mode .category-card {
+  box-shadow: none !important;
+}
+
+html.pure-mode .vp-doc details[open] {
+  box-shadow: none;
+}

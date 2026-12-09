@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute } from 'vitepress'
+import DefaultTheme from 'vitepress/theme'
+import PureModeToggle from './components/PureModeToggle.vue'
+
+const { Layout } = DefaultTheme
+const route = useRoute()
+
+const scrollY = ref(0)
+
+const isHome = computed(() => route.path === '/' || route.path === '/index.html')
+const isJapaneseDoc = computed(() => route.path.startsWith('/japanese/'))
+const homeAtTop = computed(() => isHome.value && scrollY.value < 28)
+
+function onScroll() {
+  scrollY.value = window.scrollY || 0
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', onScroll)
+  }
+})
+</script>
+
+<template>
+  <Layout
+    :class="{
+      'is-home': isHome,
+      'home-at-top': homeAtTop,
+      'is-japanese-doc': isJapaneseDoc,
+    }"
+  >
+    <template #nav-bar-content-after>
+      <PureModeToggle />
+    </template>
+  </Layout>
+</template>
