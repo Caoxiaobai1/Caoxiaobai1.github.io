@@ -39,9 +39,10 @@
   --vp-c-brand-3: #C85A38;
   --vp-c-brand: #F29E63;
   --vp-c-brand-soft: rgba(242, 158, 99, 0.14);
-  --vp-c-text-1: #F1ECE9;
-  --vp-c-text-2: #B8AFC0;
-  --vp-c-divider: rgba(242, 158, 99, 0.15);
+  --vp-c-text-1: #F8F6F4;
+  --vp-c-text-2: #D8D1E2;
+  --vp-c-text-3: #B2A8C0;
+  --vp-c-divider: rgba(242, 158, 99, 0.18);
   --vp-nolebase-enhanced-readabilities-spotlight-under-bg-color: rgba(242, 158, 99, 0.14);
 
   --anime-nav-glass: rgba(26, 24, 34, 0.84);
@@ -166,6 +167,26 @@ body:not(.VPNolebaseEnhancedReadabilitiesLayoutSwitchFullWidth):not(.VPNolebaseE
   line-height: 1.82;
 }
 
+/* 暗黑模式正文阅读对比度与字重增强 */
+.dark .vp-doc {
+  font-size: 16.5px;
+  line-height: 1.8;
+  font-weight: 420;
+  -webkit-font-smoothing: antialiased;
+  color: var(--vp-c-text-1);
+}
+
+.dark .vp-doc h1,
+.dark .vp-doc h2,
+.dark .vp-doc h3,
+.dark .vp-doc h4 {
+  color: var(--vp-c-text-1);
+}
+
+.dark .vp-doc strong {
+  color: #FFC68A;
+}
+
 /* 仅在 /japanese/ 路径下，对日文例句、行内假名/词条及词表日语列定向启用日文字体栈 */
 .is-japanese-doc .vp-doc .ja-inline,
 .is-japanese-doc .vp-doc :not(pre) > code.ja-inline,
@@ -179,9 +200,18 @@ body:not(.VPNolebaseEnhancedReadabilitiesLayoutSwitchFullWidth):not(.VPNolebaseE
   background-color: var(--vp-c-bg-mute);
   color: var(--vp-c-brand-1);
   border-radius: 6px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   font-size: 0.91em;
   font-weight: 500;
+}
+
+/* 暗黑模式行内代码胶囊：高明度暖奶油金 + 柔和边框 */
+.dark .vp-doc :not(pre) > code {
+  background-color: #302B3F;
+  border: 1px solid rgba(255, 214, 165, 0.28);
+  color: #FFE2BD;
+  padding: 2px 7px;
+  border-radius: 6px;
 }
 
 .vp-doc pre code {
@@ -253,6 +283,36 @@ body:not(.VPNolebaseEnhancedReadabilitiesLayoutSwitchFullWidth):not(.VPNolebaseE
 
 .vp-doc tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* 暗黑模式表格层级与行列边界增强 */
+.dark .vp-doc table {
+  border-color: rgba(242, 158, 99, 0.24);
+}
+
+.dark .vp-doc thead tr,
+.dark .vp-doc th {
+  background: #2D283B;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.dark .vp-doc th,
+.dark .vp-doc td {
+  border-right-color: rgba(242, 158, 99, 0.24);
+  border-bottom-color: rgba(242, 158, 99, 0.24);
+}
+
+.dark .vp-doc td {
+  color: var(--vp-c-text-1);
+}
+
+.dark .vp-doc tbody tr:nth-child(odd) {
+  background-color: transparent;
+}
+
+.dark .vp-doc tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.025);
 }
 
 /* <details> 自测题折叠块美化：圆角 10px、左侧 3px 琥珀金竖线、展开时背景微亮 */
@@ -372,4 +432,26 @@ html.pure-mode .category-card {
 
 html.pure-mode .vp-doc details[open] {
   box-shadow: none;
+}
+
+html.dark.pure-mode .vp-doc strong {
+  color: inherit;
+}
+
+html.dark.pure-mode .vp-doc :not(pre) > code {
+  background-color: var(--vp-c-bg-mute);
+  border-color: transparent;
+  color: var(--vp-c-brand-1);
+}
+
+html.dark.pure-mode .vp-doc table,
+html.dark.pure-mode .vp-doc th,
+html.dark.pure-mode .vp-doc td {
+  border-color: var(--vp-c-divider);
+}
+
+html.dark.pure-mode .vp-doc thead tr,
+html.dark.pure-mode .vp-doc th {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
 }
