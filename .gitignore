@@ -5,3 +5,4 @@ docs/.vitepress/cache/
 .idea/
 *.log
 .deploy_git/
+_workspace/
