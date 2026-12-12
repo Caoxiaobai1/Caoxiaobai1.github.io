@@ -232,9 +232,9 @@ export function getPortalStats(): PortalStats {
 
     if (d.key === 'japanese') {
       quickLinks = [
-        { text: '学习总纲', link: '/japanese/00_README_学习总纲与4至6周SOP' },
-        { text: '语音声调', link: '/japanese/01_语音与声调底层架构' },
-        { text: 'Unit01', link: '/japanese/Unit01_静态世界与存在定位/L01_判断句基石' },
+        { text: '五十音速查', link: '/japanese/01_五十音图与假名速查' },
+        { text: '语音声调', link: '/japanese/02_语音与声调底层架构' },
+        { text: '发音自修', link: '/japanese/03_发音纠偏与12周自修手册' },
       ]
     } else if (d.key === 'finance') {
       quickLinks = [
