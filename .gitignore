@@ -6,3 +6,5 @@ docs/.vitepress/cache/
 *.log
 .deploy_git/
 _workspace/
+private-src/
+.env.local

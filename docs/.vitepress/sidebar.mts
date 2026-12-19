@@ -209,18 +209,15 @@ export function generateFitnessSidebar(): DefaultTheme.SidebarItem[] {
         },
       ],
     },
-    { text: 'Phase 2：温和减脂塑形', link: '/fitness/phase2-cut' },
-    { text: 'Phase 3：长周期干净增肌', link: '/fitness/phase3-bulk' },
     {
-      text: '训练模板（预留草稿）',
+      text: '中远期阶段手册',
       collapsed: true,
       items: [
-        { text: '训练周期总览', link: '/fitness/training/' },
-        { text: '热身与体态矫正', link: '/fitness/training/warmup-posture' },
-        { text: '周分化动作表', link: '/fitness/training/split-plan' },
-        { text: '训练日志模板', link: '/fitness/training/log-template' },
+        { text: 'Phase 2：温和减脂塑形', link: '/fitness/phase2-cut' },
+        { text: 'Phase 3：长周期干净增肌', link: '/fitness/phase3-bulk' },
       ],
     },
+    { text: '身体基线档案（需密码解锁）', link: '/personal/body-profile' },
   ]
 }
 

@@ -6,10 +6,12 @@
   "scripts": {
     "docs:dev": "vitepress dev docs --port 5173 --strictPort",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "encrypt:personal": "node scripts/encrypt-personal.mjs"
   },
   "devDependencies": {
     "@nolebase/vitepress-plugin-enhanced-readabilities": "^2.18.2",
+    "markdown-it": "^15.1.1",
     "markdown-it-mathjax3": "^4.3.2",
     "vitepress": "^1.6.3"
   }

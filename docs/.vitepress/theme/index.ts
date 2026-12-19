@@ -8,6 +8,7 @@ import {
 import { defaultZhCNLocale } from '@nolebase/vitepress-plugin-enhanced-readabilities/locales'
 import Layout from './Layout.vue'
 import HomePortal from './components/HomePortal.vue'
+import EncryptedDoc from './components/EncryptedDoc.vue'
 
 import '@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css'
 import './custom.css'
@@ -17,6 +18,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component('HomePortal', HomePortal)
+    app.component('EncryptedDoc', EncryptedDoc)
     app.use(NolebaseEnhancedReadabilitiesPlugin, {
       locales: {
         'zh-CN': defaultZhCNLocale,
