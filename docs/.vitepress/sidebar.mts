@@ -178,6 +178,52 @@ export function generateCategorySidebar(
   return [...items, ...rootFiles, ...dirGroups]
 }
 
+export function generateFitnessSidebar(): DefaultTheme.SidebarItem[] {
+  return [
+    { text: '健身总览', link: '/fitness/' },
+    { text: '长期健身路线图（路径 B）', link: '/fitness/roadmap' },
+    {
+      text: 'Phase 1：体态与功能重置',
+      collapsed: false,
+      items: [
+        { text: '第一阶段执行手册', link: '/fitness/phase1-recovery/' },
+        { text: '24 小时减压与体态习惯', link: '/fitness/phase1-recovery/daily-habits' },
+        { text: '评估记录与负荷红绿灯', link: '/fitness/phase1-recovery/rehab-protocol' },
+        { text: '初始快照与周度复盘', link: '/fitness/phase1-recovery/weekly-checkin' },
+      ],
+    },
+    {
+      text: '通用饮食与备餐系统',
+      collapsed: false,
+      items: [
+        { text: '营养框架与三档换算尺', link: '/fitness/diet/' },
+        { text: '备餐流程与采购清单', link: '/fitness/diet/meal-prep' },
+        {
+          text: '健身食谱库',
+          collapsed: false,
+          items: [
+            { text: '食谱索引', link: '/fitness/diet/recipes/' },
+            { text: '工作日 10–15 分钟快手菜', link: '/fitness/diet/recipes/quick-weekday' },
+            { text: '周末批量分装食谱', link: '/fitness/diet/recipes/weekend-prep' },
+          ],
+        },
+      ],
+    },
+    { text: 'Phase 2：温和减脂塑形', link: '/fitness/phase2-cut' },
+    { text: 'Phase 3：长周期干净增肌', link: '/fitness/phase3-bulk' },
+    {
+      text: '训练模板（预留草稿）',
+      collapsed: true,
+      items: [
+        { text: '训练周期总览', link: '/fitness/training/' },
+        { text: '热身与体态矫正', link: '/fitness/training/warmup-posture' },
+        { text: '周分化动作表', link: '/fitness/training/split-plan' },
+        { text: '训练日志模板', link: '/fitness/training/log-template' },
+      ],
+    },
+  ]
+}
+
 export function generateAllSidebars(): DefaultTheme.Sidebar {
   return {
     '/japanese/': generateCategorySidebar('japanese', '日语总览'),
@@ -185,6 +231,7 @@ export function generateAllSidebars(): DefaultTheme.Sidebar {
     '/finance/': generateCategorySidebar('finance', '金融总览'),
     '/civil-service/': generateCategorySidebar('civil-service', '公考总览'),
     '/tech/': generateCategorySidebar('tech', '技术总览'),
+    '/fitness/': generateFitnessSidebar(),
     '/personal/': generateCategorySidebar('personal', '个人文档总览'),
   }
 }

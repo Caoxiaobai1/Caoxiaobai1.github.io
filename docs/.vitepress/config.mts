@@ -72,6 +72,7 @@ export default defineConfig({
       { text: '金融', link: '/finance/', activeMatch: '^/finance/' },
       { text: '公考', link: '/civil-service/', activeMatch: '^/civil-service/' },
       { text: '编程技术', link: '/tech/', activeMatch: '^/tech/' },
+      { text: '健身', link: '/fitness/', activeMatch: '^/fitness/' },
       { text: '个人文档', link: '/personal/', activeMatch: '^/personal/' },
     ],
 

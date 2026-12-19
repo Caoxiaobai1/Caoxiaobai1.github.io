@@ -7,6 +7,7 @@ import {
   NolebaseEnhancedReadabilitiesScreenMenu,
 } from '@nolebase/vitepress-plugin-enhanced-readabilities/client'
 import PureModeToggle from './components/PureModeToggle.vue'
+import SidebarOutlineToggles from './components/SidebarOutlineToggles.vue'
 
 const { Layout } = DefaultTheme
 const route = useRoute()
@@ -48,6 +49,10 @@ onUnmounted(() => {
 
     <template #nav-screen-content-after>
       <NolebaseEnhancedReadabilitiesScreenMenu />
+    </template>
+
+    <template #layout-bottom>
+      <SidebarOutlineToggles />
     </template>
   </Layout>
 </template>

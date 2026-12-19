@@ -39,6 +39,10 @@ export default {
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       const isPure = window.localStorage.getItem('vp-pure-mode') === 'true'
       document.documentElement.classList.toggle('pure-mode', isPure)
+      const isSidebarCollapsed = window.localStorage.getItem('vp-sidebar-collapsed') === 'true'
+      document.documentElement.classList.toggle('sidebar-collapsed', isSidebarCollapsed)
+      const isAsideCollapsed = window.localStorage.getItem('vp-aside-collapsed') === 'true'
+      document.documentElement.classList.toggle('aside-collapsed', isAsideCollapsed)
     }
   },
 } satisfies Theme
