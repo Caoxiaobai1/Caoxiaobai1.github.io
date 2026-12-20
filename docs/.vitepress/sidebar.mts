@@ -187,6 +187,8 @@ export function generateFitnessSidebar(): DefaultTheme.SidebarItem[] {
       collapsed: false,
       items: [
         { text: '第一阶段执行手册', link: '/fitness/phase1-recovery/' },
+        { text: '阶段 1 · 每周训练动作计划', link: '/fitness/phase1-recovery/plan' },
+        { text: '动作标准详解库', link: '/fitness/phase1-recovery/exercises' },
         { text: '24 小时减压与体态习惯', link: '/fitness/phase1-recovery/daily-habits' },
         { text: '评估记录与负荷红绿灯', link: '/fitness/phase1-recovery/rehab-protocol' },
         { text: '初始快照与周度复盘', link: '/fitness/phase1-recovery/weekly-checkin' },
