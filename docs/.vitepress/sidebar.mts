@@ -180,44 +180,9 @@ export function generateCategorySidebar(
 
 export function generateFitnessSidebar(): DefaultTheme.SidebarItem[] {
   return [
-    { text: '健身总览', link: '/fitness/' },
-    { text: '长期健身路线图（路径 B）', link: '/fitness/roadmap' },
-    {
-      text: 'Phase 1：体态与功能重置',
-      collapsed: false,
-      items: [
-        { text: '第一阶段执行手册', link: '/fitness/phase1-recovery/' },
-        { text: '24 小时减压与体态习惯', link: '/fitness/phase1-recovery/daily-habits' },
-        { text: '评估记录与负荷红绿灯', link: '/fitness/phase1-recovery/rehab-protocol' },
-        { text: '初始快照与周度复盘', link: '/fitness/phase1-recovery/weekly-checkin' },
-      ],
-    },
-    {
-      text: '通用饮食与备餐系统',
-      collapsed: false,
-      items: [
-        { text: '营养框架与三档换算尺', link: '/fitness/diet/' },
-        { text: '备餐流程与采购清单', link: '/fitness/diet/meal-prep' },
-        {
-          text: '健身食谱库',
-          collapsed: false,
-          items: [
-            { text: '食谱索引', link: '/fitness/diet/recipes/' },
-            { text: '工作日 10–15 分钟快手菜', link: '/fitness/diet/recipes/quick-weekday' },
-            { text: '周末批量分装食谱', link: '/fitness/diet/recipes/weekend-prep' },
-          ],
-        },
-      ],
-    },
-    {
-      text: '中远期阶段手册',
-      collapsed: true,
-      items: [
-        { text: 'Phase 2：温和减脂塑形', link: '/fitness/phase2-cut' },
-        { text: 'Phase 3：长周期干净增肌', link: '/fitness/phase3-bulk' },
-      ],
-    },
-    { text: '身体基线档案（需密码解锁）', link: '/personal/body-profile' },
+    { text: '实战总览', link: '/fitness/' },
+    { text: '训练执行卡', link: '/fitness/training' },
+    { text: '饮食轮换与兜底', link: '/fitness/diet' },
   ]
 }
 
